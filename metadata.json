@@ -1,0 +1,6 @@
+{
+  "name": "Dr MC Zulu Medical Centre",
+  "description": "Dr MC Zulu Medical Centre (Udokotela Wabantu) in Umzimkhulu — MBChB Cuba/UP, MP 0963038, Practice No. 1230670. Comprehensive family medicine, ultrasound scans, IV glow drips, medical fitness & PDP assessments, and online appointment booking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

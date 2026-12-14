@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-clinic-teal: #0E8F98;
+  --color-clinic-teal-dark: #0A737A;
+  --color-clinic-teal-soft: #E8F5F6;
+  --color-clinic-navy: #18223A;
+  --color-clinic-navy-deep: #11182B;
+  --color-clinic-slate: #475569;
+  --color-clinic-canvas: #F8FAFB;
+  --color-clinic-surface: #FFFFFF;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-clinic-navy);
+    background-color: var(--color-clinic-canvas);
+    scroll-padding-top: 5rem;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
