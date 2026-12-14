@@ -1,38 +1,13 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { ClinicEmblem } from './ClinicEmblem';
 import { CLINIC_INFO } from '../data/clinicData';
-
-const CREDENTIAL_ROWS = [
-  {
-    label: 'Practitioner',
-    value: CLINIC_INFO.doctorName,
-    detail: 'General Medical Practitioner · Udokotela Wabantu',
-  },
-  {
-    label: 'Qualification',
-    value: 'MBChB (Cuba / UP)',
-    detail: 'Medical training in Cuba & University of Pretoria',
-  },
-  {
-    label: 'HPCSA Number',
-    value: CLINIC_INFO.mpNumber,
-    detail: 'Health Professions Council of South Africa',
-  },
-  {
-    label: 'Practice Number',
-    value: '1230670',
-    detail: 'Registered Independent Medical Practice',
-  },
-  {
-    label: 'Operating Schedule',
-    value: '7 Days a Week',
-    detail: 'Mon–Fri 09:00–17:00 · Sat–Sun 09:00–13:00',
-  },
-];
+import { useLanguage } from '../context/LanguageContext';
 
 export function AboutSection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const [portraitFailed, setPortraitFailed] = useState(false);
+  const { t } = useLanguage();
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ['start end', 'end start'],
@@ -41,6 +16,34 @@ export function AboutSection() {
   // Smooth horizontal parallax of the clinical ECG line art & subtle vertical float of the emblem
   const ecgX = useTransform(scrollYProgress, [0, 1], [-80, 80]);
   const emblemY = useTransform(scrollYProgress, [0, 1], [36, -36]);
+
+  const credentialRows = [
+    {
+      label: t.about.credentials[0].label,
+      value: CLINIC_INFO.doctorFullName,
+      detail: t.about.credentials[0].detail,
+    },
+    {
+      label: t.about.credentials[1].label,
+      value: 'MBChB (Cuba / UP)',
+      detail: t.about.credentials[1].detail,
+    },
+    {
+      label: t.about.credentials[2].label,
+      value: CLINIC_INFO.mpNumber,
+      detail: t.about.credentials[2].detail,
+    },
+    {
+      label: t.about.credentials[3].label,
+      value: CLINIC_INFO.practiceNumberCode,
+      detail: t.about.credentials[3].detail,
+    },
+    {
+      label: t.about.credentials[4].label,
+      value: t.about.credentials[4].value,
+      detail: t.about.credentials[4].detail,
+    },
+  ];
 
   return (
     <section
@@ -75,11 +78,11 @@ export function AboutSection() {
           {/* Left Column: Mission Statement & Philosophy (7 cols) */}
           <div className="lg:col-span-7">
             <p className="text-xs sm:text-sm font-medium tracking-[0.02em] text-[#7BDCE2]">
-              About the Practice · Umzimkhulu Community Care
+              {t.about.kicker}
             </p>
 
             <h2 className="mt-4 text-[clamp(2rem,3.6vw,3.15rem)] font-extrabold tracking-tight leading-[1.1] text-white">
-              Your Health, Our Priority.
+              {t.about.heading}
             </h2>
 
             {/* Verbatim isiZulu mission from the clinic flyer */}
@@ -88,52 +91,44 @@ export function AboutSection() {
                 &ldquo;{CLINIC_INFO.zuluMission}&rdquo;
               </p>
               <p className="mt-5 text-sm sm:text-base leading-relaxed text-white/75 max-w-[60ch]">
-                {CLINIC_INFO.englishMission} Trained through the Cuba–University of Pretoria
-                medical programme (MBChB), Dr MC Zulu brings people-centred preventative medicine and
-                thorough clinical diagnostics to families across Umzimkhulu and the Harry Gwala
-                District.
+                {t.about.bioParagraph}
               </p>
             </blockquote>
 
             {/* Three concrete clinical commitments separated cleanly by hairlines */}
             <div className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-6 pt-8 border-t border-white/15">
-              <div>
-                <p className="font-mono text-xs text-[#7BDCE2] tabular-nums">01.</p>
-                <p className="mt-2 text-base font-semibold text-white">Bilingual Clarity</p>
-                <p className="mt-1.5 text-sm leading-relaxed text-white/70">
-                  Consultations conducted comfortably in isiZulu or English so every diagnosis and
-                  prescription is clearly understood.
-                </p>
-              </div>
-              <div>
-                <p className="font-mono text-xs text-[#7BDCE2] tabular-nums">02.</p>
-                <p className="mt-2 text-base font-semibold text-white">On-Site Diagnostics</p>
-                <p className="mt-1.5 text-sm leading-relaxed text-white/70">
-                  Pregnancy ultrasound scans, rapid testing, minor procedures, and PDP assessments
-                  completed without leaving town.
-                </p>
-              </div>
-              <div>
-                <p className="font-mono text-xs text-[#7BDCE2] tabular-nums">03.</p>
-                <p className="mt-2 text-base font-semibold text-white">Weekend Access</p>
-                <p className="mt-1.5 text-sm leading-relaxed text-white/70">
-                  Open Saturday and Sunday mornings until 13:00 for working families, travellers,
-                  and urgent weekend care.
-                </p>
-              </div>
+              {t.about.commitments.map((item, idx) => (
+                <div key={item.title}>
+                  <p className="font-mono text-xs text-[#7BDCE2] tabular-nums">0{idx + 1}.</p>
+                  <p className="mt-2 text-base font-semibold text-white">{item.title}</p>
+                  <p className="mt-1.5 text-sm leading-relaxed text-white/70">{item.body}</p>
+                </div>
+              ))}
             </div>
           </div>
 
-          {/* Right Column: Parallax Emblem Medallion & Structured Credentials (5 cols) */}
+          {/* Right Column: Parallax Portrait Medallion & Structured Credentials (5 cols) */}
           <motion.div
             style={{ y: emblemY }}
             className="lg:col-span-5 bg-[#11182B] border border-white/12 p-7 sm:p-9"
           >
             <div className="flex items-center gap-5 pb-7 border-b border-white/12">
-              <ClinicEmblem size={76} inverted />
+              {!portraitFailed ? (
+                <div className="w-20 h-20 rounded-xs overflow-hidden border border-[#7BDCE2]/40 bg-[#18223A] shrink-0">
+                  <img
+                    src={CLINIC_INFO.doctorPortraitSrc}
+                    alt={`${CLINIC_INFO.doctorFullName} — ${CLINIC_INFO.zuluTitle}`}
+                    referrerPolicy="no-referrer"
+                    onError={() => setPortraitFailed(true)}
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
+              ) : (
+                <ClinicEmblem size={76} inverted />
+              )}
               <div>
                 <p className="text-lg font-extrabold tracking-tight text-white">
-                  {CLINIC_INFO.doctorName}
+                  {CLINIC_INFO.doctorFullName}
                 </p>
                 <p className="font-serif italic text-lg text-[#7BDCE2]">
                   {CLINIC_INFO.zuluTitle}
@@ -142,7 +137,7 @@ export function AboutSection() {
             </div>
 
             <dl className="mt-6 divide-y divide-white/10">
-              {CREDENTIAL_ROWS.map((row) => (
+              {credentialRows.map((row) => (
                 <div key={row.label} className="py-4 first:pt-1 last:pb-0">
                   <div className="flex items-baseline justify-between gap-4">
                     <dt className="text-xs font-medium text-white/60">{row.label}</dt>

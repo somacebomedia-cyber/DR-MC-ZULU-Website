@@ -3,6 +3,7 @@ import { ArrowRight, Phone } from 'lucide-react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { ClinicEmblem } from './ClinicEmblem';
 import { CLINIC_INFO } from '../data/clinicData';
+import { useLanguage } from '../context/LanguageContext';
 
 interface HeroSectionProps {
   onBookClick: () => void;
@@ -10,6 +11,7 @@ interface HeroSectionProps {
 
 export function HeroSection({ onBookClick }: HeroSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
+  const { t } = useLanguage();
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ['start start', 'end start'],
@@ -53,11 +55,11 @@ export function HeroSection({ onBookClick }: HeroSectionProps) {
           >
             {/* Unboxed Metadata Kicker */}
             <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs sm:text-sm font-medium text-[#475569] mb-6">
-              <span>Umzimkhulu, KwaZulu-Natal</span>
+              <span>{t.hero.locationKicker}</span>
               <span aria-hidden="true" className="text-[#0E8F98]">·</span>
               <span className="font-mono text-[#18223A]">{CLINIC_INFO.qualifications}</span>
               <span aria-hidden="true" className="text-[#0E8F98]">·</span>
-              <span>Open 7 Days</span>
+              <span>{t.hero.openDays}</span>
             </div>
 
             {/* Luxury Editorial + Poster Display Lockup */}
@@ -78,7 +80,7 @@ export function HeroSection({ onBookClick }: HeroSectionProps) {
               transition={{ duration: 0.65, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
               className="mt-4 font-serif italic text-[clamp(1.65rem,2.8vw,2.35rem)] leading-tight text-[#0E8F98]"
             >
-              {CLINIC_INFO.zuluTitle} — {CLINIC_INFO.tagline}
+              {CLINIC_INFO.zuluTitle} — {t.hero.tagline}
             </motion.p>
 
             <motion.p
@@ -87,10 +89,7 @@ export function HeroSection({ onBookClick }: HeroSectionProps) {
               transition={{ duration: 0.65, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
               className="mt-6 text-base sm:text-lg leading-relaxed text-[#475569] max-w-[58ch]"
             >
-              {CLINIC_INFO.englishMission} Conveniently located inside De Bruyn Mall (Spar), Shop
-              No. 16A on the R56 Main Street — delivering trusted family care, ultrasound scans,
-              chronic disease management, IV Glow Drips, and same-day PDP medical fitness
-              assessments.
+              {t.hero.introBody}
             </motion.p>
 
             {/* Primary CTA + Quiet Direct Call Action */}
@@ -105,7 +104,7 @@ export function HeroSection({ onBookClick }: HeroSectionProps) {
                 onClick={onBookClick}
                 className="inline-flex items-center gap-2.5 px-7 py-3.5 text-sm sm:text-base font-semibold text-white bg-[#18223A] hover:bg-[#0E8F98] transition-colors duration-150 rounded-sm whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E8F98] focus-visible:ring-offset-2"
               >
-                <span>Book an Appointment</span>
+                <span>{t.hero.bookCta}</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </button>
 
@@ -163,24 +162,19 @@ export function HeroSection({ onBookClick }: HeroSectionProps) {
               {/* Poster Service Preview */}
               <div className="px-7 py-6 text-center">
                 <p className="font-serif italic text-2xl sm:text-[1.7rem] text-[#18223A] leading-none">
-                  Medical Services
+                  {t.hero.posterHeading}
                 </p>
                 <div className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-left text-xs sm:text-[13px] text-[#334155]">
-                  <span>■ Acute &amp; Chronic Illness</span>
-                  <span>■ Family Planning</span>
-                  <span>■ Medical Check-Up</span>
-                  <span>■ HIV Counselling &amp; Testing</span>
-                  <span>■ IV Glow Drips</span>
-                  <span>■ Minor Surgical Procedures</span>
-                  <span>■ Pregnancy Ultrasound</span>
-                  <span>■ Medical Fitness &amp; PDP</span>
+                  {t.hero.posterServices.map((label) => (
+                    <span key={label}>■ {label}</span>
+                  ))}
                 </div>
               </div>
 
               {/* Deep Navy Sign Base Strip */}
               <div className="bg-[#18223A] px-6 py-4 text-center text-white">
                 <p className="font-mono tabular-nums text-xs text-white/95">
-                  Call: {CLINIC_INFO.phoneDisplay} · {CLINIC_INFO.email}
+                  {t.hero.posterCallPrefix} {CLINIC_INFO.phoneDisplay} · {CLINIC_INFO.email}
                 </p>
                 <p className="mt-1 text-[11px] text-white/75">
                   De Bruyn Mall (Spar), Shop 16A, Umzimkhulu
@@ -200,7 +194,7 @@ export function HeroSection({ onBookClick }: HeroSectionProps) {
                 {CLINIC_INFO.mpNumber}
               </p>
               <p className="mt-0.5 text-xs sm:text-sm text-white/85">
-                HPCSA Registered Practitioner
+                {t.hero.stripHp}
               </p>
             </div>
             <div className="lg:px-6">
@@ -208,7 +202,7 @@ export function HeroSection({ onBookClick }: HeroSectionProps) {
                 1230670
               </p>
               <p className="mt-0.5 text-xs sm:text-sm text-white/85">
-                Accredited Practice Number
+                {t.hero.stripPractice}
               </p>
             </div>
             <div className="lg:px-6">
@@ -216,7 +210,7 @@ export function HeroSection({ onBookClick }: HeroSectionProps) {
                 09:00 – 17:00
               </p>
               <p className="mt-0.5 text-xs sm:text-sm text-white/85">
-                Monday to Friday Consultations
+                {t.hero.stripWeekday}
               </p>
             </div>
             <div className="lg:pl-6">
@@ -224,7 +218,7 @@ export function HeroSection({ onBookClick }: HeroSectionProps) {
                 09:00 – 13:00
               </p>
               <p className="mt-0.5 text-xs sm:text-sm text-white/85">
-                Saturday &amp; Sunday Care
+                {t.hero.stripWeekend}
               </p>
             </div>
           </div>

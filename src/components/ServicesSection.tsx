@@ -2,30 +2,24 @@ import { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { motion } from 'motion/react';
 import { CLINIC_SERVICES, type ClinicService } from '../data/clinicData';
+import { useLanguage } from '../context/LanguageContext';
 
 interface ServicesSectionProps {
   onSelectServiceForBooking: (serviceId: string) => void;
 }
 
-type LanguageView = 'bilingual' | 'en' | 'zu';
 type CategoryFilter = 'all' | 'general' | 'maternal' | 'wellness';
 
-const CATEGORY_TABS: { id: CategoryFilter; label: string }[] = [
-  { id: 'all', label: 'All Services' },
-  { id: 'general', label: 'General & Chronic' },
-  { id: 'maternal', label: 'Maternal & Family' },
-  { id: 'wellness', label: 'Wellness & Procedures' },
-];
-
-const LANGUAGE_TABS: { id: LanguageView; label: string }[] = [
-  { id: 'bilingual', label: 'Bilingual' },
-  { id: 'en', label: 'English' },
-  { id: 'zu', label: 'isiZulu' },
-];
-
 export function ServicesSection({ onSelectServiceForBooking }: ServicesSectionProps) {
-  const [language, setLanguage] = useState<LanguageView>('bilingual');
+  const { isZulu, t } = useLanguage();
   const [category, setCategory] = useState<CategoryFilter>('all');
+
+  const categoryTabs: { id: CategoryFilter; label: string }[] = [
+    { id: 'all', label: t.services.tabs.all },
+    { id: 'general', label: t.services.tabs.general },
+    { id: 'maternal', label: t.services.tabs.maternal },
+    { id: 'wellness', label: t.services.tabs.wellness },
+  ];
 
   const filteredServices =
     category === 'all'
@@ -35,10 +29,10 @@ export function ServicesSection({ onSelectServiceForBooking }: ServicesSectionPr
   const renderServiceCard = (service: ClinicService, index: number) => {
     const isMarquee = category === 'all' && service.featured;
 
-    const primaryTitle = language === 'zu' ? service.titleZu : service.titleEn;
-    const secondaryTitle =
-      language === 'bilingual' ? service.titleZu : null;
-    const summaryText = language === 'zu' ? service.summaryZu : service.summaryEn;
+    const primaryTitle = isZulu ? service.titleZu : service.titleEn;
+    const secondaryTitle = isZulu ? service.titleEn : service.titleZu;
+    const summaryText = isZulu ? service.summaryZu : service.summaryEn;
+    const catLabel = isZulu ? service.categoryLabelZu : service.categoryLabel;
 
     return (
       <motion.article
@@ -62,7 +56,7 @@ export function ServicesSection({ onSelectServiceForBooking }: ServicesSectionPr
               <span className="font-mono font-semibold text-[#0E8F98] tabular-nums">
                 {service.number}.
               </span>
-              <span>{service.categoryLabel}</span>
+              <span>{catLabel}</span>
             </div>
             <span className="font-mono tabular-nums text-[#64748B]">
               {service.duration}
@@ -78,11 +72,9 @@ export function ServicesSection({ onSelectServiceForBooking }: ServicesSectionPr
             {primaryTitle}
           </h3>
 
-          {secondaryTitle && (
-            <p className="mt-1.5 font-serif italic text-lg text-[#0E8F98]">
-              {secondaryTitle}
-            </p>
-          )}
+          <p className="mt-1.5 font-serif italic text-lg text-[#0E8F98]">
+            {secondaryTitle}
+          </p>
 
           <p className="mt-4 text-sm sm:text-[15px] leading-relaxed text-[#475569]">
             {summaryText}
@@ -95,7 +87,7 @@ export function ServicesSection({ onSelectServiceForBooking }: ServicesSectionPr
             onClick={() => onSelectServiceForBooking(service.id)}
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#18223A] group-hover:text-[#0E8F98] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E8F98] rounded-xs"
           >
-            <span>Book this service</span>
+            <span>{t.services.bookService}</span>
             <ArrowUpRight
               className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               aria-hidden="true"
@@ -110,52 +102,22 @@ export function ServicesSection({ onSelectServiceForBooking }: ServicesSectionPr
     <section id="services" className="py-20 lg:py-28 bg-[#F8FAFB]">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header echoing the Standing Sign & Flyer */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b border-[#18223A]/10">
+        <div className="pb-10 border-b border-[#18223A]/10">
           <div className="max-w-2xl">
             <p className="text-xs sm:text-sm font-medium text-[#475569]">
-              Clinical Care · De Bruyn Mall, Umzimkhulu
+              {t.services.kicker}
             </p>
             <h2 className="mt-3 flex flex-wrap items-baseline gap-x-4 gap-y-1">
               <span className="font-serif italic font-semibold text-[clamp(2.2rem,3.8vw,3.3rem)] text-[#0E8F98] leading-none">
-                Medical Services
+                {t.services.headingSerif}
               </span>
               <span className="text-[clamp(1.65rem,2.6vw,2.25rem)] font-extrabold tracking-tight text-[#18223A] leading-tight">
-                Silapha zonke izifo.
+                {t.services.headingSans}
               </span>
             </h2>
             <p className="mt-4 text-base text-[#475569] leading-relaxed">
-              Every service displayed on our clinic signage and community flyers is performed on-site
-              by Dr MC Zulu in a private, calm, and hygienic clinical setting.
+              {t.services.intro}
             </p>
-          </div>
-
-          {/* Interactive Language Switcher (Below the fold, clean segmented control) */}
-          <div className="flex flex-col sm:items-end gap-2 shrink-0">
-            <span className="text-xs font-medium text-[#64748B]">Service Language</span>
-            <div
-              role="group"
-              aria-label="Service language display"
-              className="inline-flex items-center p-1 bg-[#EFF4F6] border border-[#18223A]/10 rounded-sm"
-            >
-              {LANGUAGE_TABS.map((tab) => {
-                const active = language === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => setLanguage(tab.id)}
-                    aria-pressed={active}
-                    className={`px-3.5 py-1.5 text-xs font-semibold rounded-xs transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E8F98] ${
-                      active
-                        ? 'bg-[#18223A] text-white'
-                        : 'text-[#475569] hover:text-[#18223A]'
-                    }`}
-                  >
-                    {tab.label}
-                  </button>
-                );
-              })}
-            </div>
           </div>
         </div>
 
@@ -166,7 +128,7 @@ export function ServicesSection({ onSelectServiceForBooking }: ServicesSectionPr
             aria-label="Filter medical services by category"
             className="flex flex-wrap items-center gap-2"
           >
-            {CATEGORY_TABS.map((tab) => {
+            {categoryTabs.map((tab) => {
               const active = category === tab.id;
               return (
                 <button
@@ -188,11 +150,12 @@ export function ServicesSection({ onSelectServiceForBooking }: ServicesSectionPr
           </div>
 
           <p className="text-xs sm:text-sm text-[#64748B] font-mono tabular-nums">
-            Showing {filteredServices.length} of {CLINIC_SERVICES.length} services
+            {t.services.showingPrefix} {filteredServices.length} {t.services.showingMiddle}{' '}
+            {CLINIC_SERVICES.length} {t.services.showingSuffix}
           </p>
         </div>
 
-        {/* Asymmetric Bento Grid (11 items with 1 col-span-2 marquee = 12 grid cells = 4 balanced rows) */}
+        {/* Asymmetric Bento Grid */}
         <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredServices.map((service, idx) => renderServiceCard(service, idx))}
         </div>

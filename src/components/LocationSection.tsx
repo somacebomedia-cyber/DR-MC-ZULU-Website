@@ -1,12 +1,15 @@
 import { useRef, useState } from 'react';
-import { Check, Copy, ExternalLink, MapPin } from 'lucide-react';
+import { Check, Copy, ExternalLink, Globe, MapPin, Navigation } from 'lucide-react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { ClinicEmblem, WayfindingArrow } from './ClinicEmblem';
 import { CLINIC_INFO } from '../data/clinicData';
+import { useLanguage } from '../context/LanguageContext';
 
 export function LocationSection() {
+  const { t } = useLanguage();
   const sectionRef = useRef<HTMLElement>(null);
   const [copied, setCopied] = useState(false);
+  const [copiedCoords, setCopiedCoords] = useState(false);
   const [imageFailed, setImageFailed] = useState(false);
 
   const { scrollYProgress } = useScroll({
@@ -28,19 +31,27 @@ export function LocationSection() {
     }
   };
 
+  const handleCopyCoords = async () => {
+    try {
+      await navigator.clipboard.writeText(CLINIC_INFO.coordinatesDisplay);
+      setCopiedCoords(true);
+      setTimeout(() => setCopiedCoords(false), 2500);
+    } catch {
+      setCopiedCoords(false);
+    }
+  };
+
   return (
     <section id="visit" ref={sectionRef} className="py-20 lg:py-28 bg-white overflow-hidden">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
-          {/* Left Column: Indawo ka Dokotela Wayfinding & Directions (7 cols) */}
+          {/* Left Column: Indawo ka Dokotela Wayfinding, GPS & Official Channels (7 cols) */}
           <div className="lg:col-span-7 flex flex-col justify-between">
             <div>
-              <p className="text-xs sm:text-sm font-medium text-[#475569]">
-                Directions &amp; Clinic Location · R56 Main Street
-              </p>
+              <p className="text-xs sm:text-sm font-medium text-[#475569]">{t.location.kicker}</p>
 
               <h2 className="mt-3 text-[clamp(2rem,3.6vw,3.1rem)] font-extrabold tracking-tight text-[#18223A] leading-tight">
-                Find us at De Bruyn Mall.
+                {t.location.heading}
               </h2>
 
               {/* Exact Wayfinding Motif from the Standing Sign */}
@@ -53,8 +64,8 @@ export function LocationSection() {
                 </motion.div>
               </div>
 
-              {/* Exact Physical Address */}
-              <div className="mt-8 space-y-2">
+              {/* Exact Physical Address & Verified GPS Coordinates */}
+              <div className="mt-8 space-y-3">
                 <div className="flex items-start gap-3">
                   <MapPin className="w-5 h-5 text-[#0E8F98] mt-1 shrink-0" aria-hidden="true" />
                   <div>
@@ -62,39 +73,113 @@ export function LocationSection() {
                       {CLINIC_INFO.addressLine1}
                     </p>
                     <p className="text-base text-[#475569]">{CLINIC_INFO.addressLine2}</p>
+                    <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#64748B]">
+                      <span className="font-mono tabular-nums text-[#18223A]">
+                        GPS: {CLINIC_INFO.coordinatesDisplay}
+                      </span>
+                      <span aria-hidden="true">·</span>
+                      <button
+                        type="button"
+                        onClick={handleCopyCoords}
+                        className="inline-flex items-center gap-1 font-semibold text-[#0E8F98] hover:text-[#18223A] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E8F98] rounded-xs"
+                      >
+                        {copiedCoords ? (
+                          <>
+                            <Check className="w-3.5 h-3.5" aria-hidden="true" />
+                            <span>{t.location.gpsCopied}</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                            <span>{t.location.copyGps}</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
 
               {/* Practical Landmark Steps for Umzimkhulu Visitors */}
-              <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-6 pt-6 border-t border-[#18223A]/10">
+              <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-6 pt-6 border-t border-[#18223A]/10">
                 <div>
-                  <p className="font-mono text-xs text-[#0E8F98] font-semibold">01. Arrival</p>
+                  <p className="font-mono text-xs text-[#0E8F98] font-semibold">
+                    {t.location.step1Label}
+                  </p>
                   <p className="mt-1.5 text-sm leading-relaxed text-[#475569]">
-                    Turn into De Bruyn Mall directly off the R56 Main Street in central Umzimkhulu,
-                    at the Spar shopping complex with convenient on-site parking.
+                    {t.location.step1Body}
                   </p>
                 </div>
                 <div>
-                  <p className="font-mono text-xs text-[#0E8F98] font-semibold">02. Inside the Mall</p>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[#475569]">
-                    Follow our white-and-teal standing sign with the blue heart emblem inside the
-                    mall walkway straight to Shop No. 16A.
+                  <p className="font-mono text-xs text-[#0E8F98] font-semibold">
+                    {t.location.step2Label}
                   </p>
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#475569]">
+                    {t.location.step2Body}
+                  </p>
+                </div>
+              </div>
+
+              {/* Official Online Presence: Google Business Profile & Facebook Page */}
+              <div className="mt-7 pt-6 border-t border-[#18223A]/10">
+                <div className="flex items-center gap-2 text-xs font-semibold text-[#18223A]">
+                  <Globe className="w-4 h-4 text-[#0E8F98] shrink-0" aria-hidden="true" />
+                  <span>{t.location.onlineProfiles}</span>
+                </div>
+                <div className="mt-3.5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <a
+                    href={CLINIC_INFO.facebookUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group p-4 bg-[#F8FAFB] border border-[#18223A]/12 hover:border-[#0E8F98] transition-colors flex flex-col justify-between"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-sm font-bold text-[#18223A] group-hover:text-[#0E8F98] transition-colors">
+                        {t.location.facebookTitle}
+                      </span>
+                      <ExternalLink
+                        className="w-4 h-4 text-[#64748B] group-hover:text-[#0E8F98] shrink-0"
+                        aria-hidden="true"
+                      />
+                    </div>
+                    <p className="mt-1.5 text-xs leading-relaxed text-[#475569]">
+                      {t.location.facebookDesc}
+                    </p>
+                  </a>
+
+                  <a
+                    href={CLINIC_INFO.googleBusinessUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group p-4 bg-[#F8FAFB] border border-[#18223A]/12 hover:border-[#0E8F98] transition-colors flex flex-col justify-between"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-sm font-bold text-[#18223A] group-hover:text-[#0E8F98] transition-colors">
+                        {t.location.googleTitle}
+                      </span>
+                      <ExternalLink
+                        className="w-4 h-4 text-[#64748B] group-hover:text-[#0E8F98] shrink-0"
+                        aria-hidden="true"
+                      />
+                    </div>
+                    <p className="mt-1.5 text-xs leading-relaxed text-[#475569]">
+                      {t.location.googleDesc}
+                    </p>
+                  </a>
                 </div>
               </div>
             </div>
 
             {/* Action Controls */}
-            <div className="mt-9 flex flex-wrap items-center gap-4">
+            <div className="mt-8 flex flex-wrap items-center gap-4">
               <a
-                href={CLINIC_INFO.mapsUrl}
+                href={CLINIC_INFO.mapsDirectionsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-[#18223A] hover:bg-[#0E8F98] transition-colors rounded-sm whitespace-nowrap shrink-0"
               >
-                <span>Open in Google Maps</span>
-                <ExternalLink className="w-4 h-4" aria-hidden="true" />
+                <Navigation className="w-4 h-4" aria-hidden="true" />
+                <span>{t.location.mapsDirections}</span>
               </a>
 
               <button
@@ -105,12 +190,12 @@ export function LocationSection() {
                 {copied ? (
                   <>
                     <Check className="w-4 h-4 text-[#0E8F98]" aria-hidden="true" />
-                    <span>Address Copied</span>
+                    <span>{t.location.addressCopied}</span>
                   </>
                 ) : (
                   <>
                     <Copy className="w-4 h-4 text-[#0E8F98]" aria-hidden="true" />
-                    <span>Copy Address</span>
+                    <span>{t.location.copyAddress}</span>
                   </>
                 )}
               </button>
@@ -143,7 +228,7 @@ export function LocationSection() {
             </div>
 
             <div className="pt-4 flex items-center justify-between gap-4 text-xs text-[#475569]">
-              <span>Look for this sign inside De Bruyn Mall (Spar)</span>
+              <span>{t.location.signCaption}</span>
               <span className="font-mono font-semibold text-[#18223A] shrink-0">Shop 16A</span>
             </div>
           </motion.div>

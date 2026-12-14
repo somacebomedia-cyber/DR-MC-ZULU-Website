@@ -20,7 +20,13 @@
     font-family: var(--font-sans);
     color: var(--color-clinic-navy);
     background-color: var(--color-clinic-canvas);
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 4.25rem;
+  }
+
+  @media (min-width: 768px) {
+    html {
+      scroll-padding-top: 5rem;
+    }
   }
 
   h1, h2, h3 {
