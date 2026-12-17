@@ -32,7 +32,13 @@ export const UI_COPY = {
       tagline: 'Your Health, Our Priority!',
       introBody:
         'At Dr MC Zulu Medical Centre, we put your health and wellbeing first. Conveniently located inside De Bruyn Mall (Spar), Shop No. 16A on the R56 Main Street — delivering trusted family care, ultrasound scans, chronic disease management, IV Glow Drips, and same-day PDP medical fitness assessments.',
+      sculptSummary:
+        'Trusted family healthcare at De Bruyn Mall (Spar), Shop 16A — general consultations, pregnancy ultrasound scans, IV Glow Drips, and same-day PDP fitness assessments.',
       bookCta: 'Book an Appointment',
+      callCtaPrefix: 'Call',
+      sculptHint: 'Move across the sculpture',
+      sculptHintTouch: 'Touch the sculpture',
+      sculptureAlt: 'Interactive teal and navy sculptural wave representing vitality and family care at Dr MC Zulu Medical Centre',
       posterHeading: 'Medical Services',
       posterCallPrefix: 'Call:',
       posterServices: [
@@ -302,7 +308,13 @@ export const UI_COPY = {
       tagline: 'Impilo Yakho Iyona Eza Kuqala!',
       introBody:
         'KwaDokotela MC ZULU MEDICAL CENTRE, sibeka impilo yakho nenhlalakahle yakho phambili. Sitholakala kalula ngaphakathi e-De Bruyn Mall (Spar), Shop No. 16A ku-R56 Main Street — sinikeza ukunakekelwa komndeni, i-Ultrasound Scan sokukhulelwa, ukwelashwa kwezifo ezingelapheki, iDrip yeskhumba (Glow drip), kanye namafomu e-PDP ngosuku olufanayo.',
+      sculptSummary:
+        'Ukunakekelwa kwezempilo okuthembekile e-De Bruyn Mall (Spar), Shop 16A — ukubonana nodokotela, i-Ultrasound yokukhulelwa, i-Glow drip, nama-PDP ngosuku olufanayo.',
       bookCta: 'Bhuka Ukubonana Nodokotela',
+      callCtaPrefix: 'Shaya',
+      sculptHint: 'Hambisa phezu komfanekiso',
+      sculptHintTouch: 'Thinta umfanekiso',
+      sculptureAlt: 'Umfanekiso onyakazayo oluhlaza nokwesibhakabhaka omele impilo nokunakekelwa kwaDokotela MC Zulu Medical Centre',
       posterHeading: 'Izinsizakalo Zezokwelapha',
       posterCallPrefix: 'Shaya:',
       posterServices: [
