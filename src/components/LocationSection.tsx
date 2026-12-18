@@ -4,15 +4,18 @@ import { motion, useScroll, useTransform } from 'motion/react';
 import { ClinicEmblem, WayfindingArrow } from './ClinicEmblem';
 import { CLINIC_INFO } from '../data/clinicData';
 import { useLanguage } from '../context/LanguageContext';
+import { useScrollContainer } from '../context/ScrollContainerContext';
 
 export function LocationSection() {
   const { t } = useLanguage();
+  const { scrollContainerRef } = useScrollContainer();
   const sectionRef = useRef<HTMLElement>(null);
   const [copied, setCopied] = useState(false);
   const [copiedCoords, setCopiedCoords] = useState(false);
   const [imageFailed, setImageFailed] = useState(false);
 
   const { scrollYProgress } = useScroll({
+    container: scrollContainerRef,
     target: sectionRef,
     offset: ['start end', 'end start'],
   });

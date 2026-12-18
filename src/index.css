@@ -16,17 +16,19 @@
 }
 
 @layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
   html {
     font-family: var(--font-sans);
     color: var(--color-clinic-navy);
     background-color: var(--color-clinic-canvas);
-    scroll-padding-top: 4.25rem;
-  }
-
-  @media (min-width: 768px) {
-    html {
-      scroll-padding-top: 5rem;
-    }
   }
 
   h1, h2, h3 {
@@ -39,7 +41,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+  html,
+  .app-scroll-pane {
+    scroll-behavior: auto !important;
   }
 }

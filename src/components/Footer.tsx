@@ -1,16 +1,24 @@
+import type { MouseEvent } from 'react';
 import { ClinicEmblem } from './ClinicEmblem';
 import { CLINIC_INFO } from '../data/clinicData';
 import { useLanguage } from '../context/LanguageContext';
+import { useScrollContainer } from '../context/ScrollContainerContext';
 
 export function Footer() {
   const { t } = useLanguage();
+  const { scrollToSection } = useScrollContainer();
+
+  const handleLinkClick = (href: string) => (e: MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    scrollToSection(href);
+  };
 
   return (
     <footer className="bg-[#11182B] text-white">
       {/* Signature Teal Top Hairline Accent */}
       <div className="h-1.5 w-full bg-[#0E8F98]" aria-hidden="true" />
 
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-24 md:py-14">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/12">
           {/* Brand & Credentials (5 cols) */}
           <div className="md:col-span-5">
@@ -68,37 +76,37 @@ export function Footer() {
             <p className="text-xs font-semibold text-white/60 mb-3">{t.footer.quickLinks}</p>
             <ul className="space-y-2.5 text-sm text-white/80">
               <li>
-                <a href="#services" className="hover:text-[#7BDCE2] transition-colors">
+                <a href="#services" onClick={handleLinkClick('#services')} className="hover:text-[#7BDCE2] transition-colors">
                   {t.footer.links.services}
                 </a>
               </li>
               <li>
-                <a href="#gallery" className="hover:text-[#7BDCE2] transition-colors">
+                <a href="#gallery" onClick={handleLinkClick('#gallery')} className="hover:text-[#7BDCE2] transition-colors">
                   {t.footer.links.gallery}
                 </a>
               </li>
               <li>
-                <a href="#medical-aid" className="hover:text-[#7BDCE2] transition-colors">
+                <a href="#medical-aid" onClick={handleLinkClick('#medical-aid')} className="hover:text-[#7BDCE2] transition-colors">
                   {t.footer.links.medicalAid}
                 </a>
               </li>
               <li>
-                <a href="#about" className="hover:text-[#7BDCE2] transition-colors">
+                <a href="#about" onClick={handleLinkClick('#about')} className="hover:text-[#7BDCE2] transition-colors">
                   {t.footer.links.about}
                 </a>
               </li>
               <li>
-                <a href="#testimonials" className="hover:text-[#7BDCE2] transition-colors">
+                <a href="#testimonials" onClick={handleLinkClick('#testimonials')} className="hover:text-[#7BDCE2] transition-colors">
                   {t.footer.links.testimonials}
                 </a>
               </li>
               <li>
-                <a href="#book" className="hover:text-[#7BDCE2] transition-colors">
+                <a href="#book" onClick={handleLinkClick('#book')} className="hover:text-[#7BDCE2] transition-colors">
                   {t.footer.links.book}
                 </a>
               </li>
               <li>
-                <a href="#visit" className="hover:text-[#7BDCE2] transition-colors">
+                <a href="#visit" onClick={handleLinkClick('#visit')} className="hover:text-[#7BDCE2] transition-colors">
                   {t.footer.links.visit}
                 </a>
               </li>

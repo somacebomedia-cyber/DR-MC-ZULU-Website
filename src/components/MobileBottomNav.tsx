@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Calendar, Home, MapPin, Phone, Stethoscope } from 'lucide-react';
 import { CLINIC_INFO } from '../data/clinicData';
 import { useLanguage } from '../context/LanguageContext';
+import { useScrollContainer } from '../context/ScrollContainerContext';
 
 type BottomTabId = 'home' | 'services' | 'book' | 'visit';
 
@@ -18,15 +19,20 @@ const SECTION_TO_TAB: { id: string; tab: BottomTabId }[] = [
 
 export function MobileBottomNav() {
   const { t } = useLanguage();
+  const { scrollContainerRef, scrollToSection } = useScrollContainer();
   const [activeTab, setActiveTab] = useState<BottomTabId>('home');
 
   useEffect(() => {
+    const container = scrollContainerRef.current;
+    if (!container) return;
+
     let rafId = 0;
 
     const computeActiveTab = () => {
-      const scrollY = window.scrollY;
-      const viewportHeight = window.innerHeight;
-      const docHeight = document.documentElement.scrollHeight;
+      const scrollY = container.scrollTop;
+      const viewportHeight = container.clientHeight;
+      const docHeight = container.scrollHeight;
+      const containerTop = container.getBoundingClientRect().top;
 
       if (scrollY < 120) {
         setActiveTab('home');
@@ -45,7 +51,7 @@ export function MobileBottomNav() {
         const el = document.getElementById(entry.id);
         if (!el) continue;
         const rect = el.getBoundingClientRect();
-        if (rect.top <= threshold) {
+        if (rect.top - containerTop <= threshold) {
           resolved = entry.tab;
         }
       }
@@ -62,28 +68,21 @@ export function MobileBottomNav() {
     };
 
     computeActiveTab();
-    window.addEventListener('scroll', handleScroll, { passive: true });
+    container.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('resize', handleScroll, { passive: true });
 
     return () => {
-      window.removeEventListener('scroll', handleScroll);
+      container.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', handleScroll);
       if (rafId) {
         window.cancelAnimationFrame(rafId);
       }
     };
-  }, []);
+  }, [scrollContainerRef]);
 
   const navigateToSection = (sectionId: string, tab: BottomTabId) => {
     setActiveTab(tab);
-    if (sectionId === 'top') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
-    }
-    const target = document.getElementById(sectionId);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    scrollToSection(sectionId);
   };
 
   const isBookActive = activeTab === 'book';
@@ -91,7 +90,7 @@ export function MobileBottomNav() {
   return (
     <nav
       aria-label={t.mobileNav.ariaLabel}
-      className="fixed bottom-0 left-0 right-0 z-40 md:hidden bg-white/95 backdrop-blur-md border-t border-[#18223A]/12 shadow-[0_-6px_24px_-12px_rgba(24,34,58,0.16)] pb-[env(safe-area-inset-bottom)]"
+      className="shrink-0 relative z-40 md:hidden bg-white/95 backdrop-blur-md border-t border-[#18223A]/12 shadow-[0_-6px_24px_-12px_rgba(24,34,58,0.16)] pb-[env(safe-area-inset-bottom)]"
     >
       <div className="grid grid-cols-5 items-center h-[60px] max-w-lg mx-auto px-1.5">
         {/* 1. Home */}

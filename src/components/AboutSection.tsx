@@ -3,12 +3,15 @@ import { motion, useScroll, useTransform } from 'motion/react';
 import { ClinicEmblem } from './ClinicEmblem';
 import { CLINIC_INFO } from '../data/clinicData';
 import { useLanguage } from '../context/LanguageContext';
+import { useScrollContainer } from '../context/ScrollContainerContext';
 
 export function AboutSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const [portraitFailed, setPortraitFailed] = useState(false);
   const { t } = useLanguage();
+  const { scrollContainerRef } = useScrollContainer();
   const { scrollYProgress } = useScroll({
+    container: scrollContainerRef,
     target: sectionRef,
     offset: ['start end', 'end start'],
   });
