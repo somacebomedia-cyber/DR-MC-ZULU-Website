@@ -45,8 +45,8 @@ export function ServicesSection({ onSelectServiceForBooking }: ServicesSectionPr
           delay: Math.min(index * 0.04, 0.28),
           ease: [0.16, 1, 0.3, 1],
         }}
-        className={`group bg-white border border-[#18223A]/12 hover:border-[#0E8F98] transition-colors duration-200 p-6 sm:p-8 flex flex-col justify-between ${
-          isMarquee ? 'lg:col-span-2 bg-[#FFFFFF]' : 'lg:col-span-1'
+        className={`group clinic-card clinic-card-hover p-6 sm:p-8 flex flex-col justify-between ${
+          isMarquee ? 'lg:col-span-2' : 'lg:col-span-1'
         }`}
       >
         <div>
@@ -55,6 +55,9 @@ export function ServicesSection({ onSelectServiceForBooking }: ServicesSectionPr
             <div className="flex items-center gap-2">
               <span className="font-mono font-semibold text-[#0E8F98] tabular-nums">
                 {service.number}.
+              </span>
+              <span aria-hidden="true" className="text-[#18223A]/25">
+                ·
               </span>
               <span>{catLabel}</span>
             </div>
@@ -65,14 +68,14 @@ export function ServicesSection({ onSelectServiceForBooking }: ServicesSectionPr
 
           {/* Service Heading */}
           <h3
-            className={`font-bold text-[#18223A] tracking-tight leading-snug ${
-              isMarquee ? 'text-2xl sm:text-[1.7rem]' : 'text-xl'
+            className={`font-serif font-medium text-[#18223A] tracking-[-0.02em] leading-snug ${
+              isMarquee ? 'text-2xl sm:text-[1.85rem]' : 'text-[1.35rem]'
             }`}
           >
             {primaryTitle}
           </h3>
 
-          <p className="mt-1.5 font-serif italic text-lg text-[#0E8F98]">
+          <p className="mt-1 font-serif italic text-base sm:text-lg text-[#0E8F98]">
             {secondaryTitle}
           </p>
 
@@ -85,11 +88,11 @@ export function ServicesSection({ onSelectServiceForBooking }: ServicesSectionPr
           <button
             type="button"
             onClick={() => onSelectServiceForBooking(service.id)}
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#18223A] group-hover:text-[#0E8F98] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E8F98] rounded-xs"
+            className="inline-flex items-center gap-2 px-4 h-10 text-sm font-semibold clinic-btn-secondary clinic-btn-sm text-[#0A737A] hover:text-[#0E8F98] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E8F98]"
           >
             <span>{t.services.bookService}</span>
             <ArrowUpRight
-              className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              className="w-4 h-4 text-[#0E8F98] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               aria-hidden="true"
             />
           </button>
@@ -99,21 +102,20 @@ export function ServicesSection({ onSelectServiceForBooking }: ServicesSectionPr
   };
 
   return (
-    <section id="services" className="py-20 lg:py-28 bg-[#F8FAFB]">
+    <section
+      id="services"
+      className="py-20 lg:py-28 bg-[#F8FAFB] clinic-ambient-wash border-b border-[#18223A]/8"
+    >
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header echoing the Standing Sign & Flyer */}
-        <div className="pb-10 border-b border-[#18223A]/10">
+        {/* Editorial Section Header echoing the Hero */}
+        <div className="pb-10 border-b border-[#18223A]/8">
           <div className="max-w-2xl">
-            <p className="text-xs sm:text-sm font-medium text-[#475569]">
+            <p className="text-xs sm:text-sm font-medium text-[#0A737A]">
               {t.services.kicker}
             </p>
-            <h2 className="mt-3 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-              <span className="font-serif italic font-semibold text-[clamp(2.2rem,3.8vw,3.3rem)] text-[#0E8F98] leading-none">
-                {t.services.headingSerif}
-              </span>
-              <span className="text-[clamp(1.65rem,2.6vw,2.25rem)] font-extrabold tracking-tight text-[#18223A] leading-tight">
-                {t.services.headingSans}
-              </span>
+            <h2 className="mt-3 font-serif font-normal tracking-[-0.028em] text-[clamp(2.1rem,3.8vw,3.35rem)] leading-[1.1] text-[#18223A]">
+              <em className="italic text-[#0E8F98]">{t.services.headingSerif}</em>{' '}
+              <span className="clinic-highlight">{t.services.headingSans}</span>
             </h2>
             <p className="mt-4 text-base text-[#475569] leading-relaxed">
               {t.services.intro}
@@ -121,12 +123,12 @@ export function ServicesSection({ onSelectServiceForBooking }: ServicesSectionPr
           </div>
         </div>
 
-        {/* Category Filter Tabs */}
+        {/* Hero-Matched Category Filter Buttons */}
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
           <div
             role="tablist"
             aria-label="Filter medical services by category"
-            className="flex flex-wrap items-center gap-2"
+            className="inline-flex flex-wrap items-center gap-2.5"
           >
             {categoryTabs.map((tab) => {
               const active = category === tab.id;
@@ -137,10 +139,10 @@ export function ServicesSection({ onSelectServiceForBooking }: ServicesSectionPr
                   role="tab"
                   aria-selected={active}
                   onClick={() => setCategory(tab.id)}
-                  className={`px-4 py-2 text-sm font-semibold rounded-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E8F98] ${
+                  className={`px-4 h-10 text-sm font-semibold whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E8F98] ${
                     active
-                      ? 'bg-[#0E8F98] text-white'
-                      : 'bg-white text-[#475569] border border-[#18223A]/12 hover:border-[#18223A]/30 hover:text-[#18223A]'
+                      ? 'clinic-btn-primary clinic-btn-sm'
+                      : 'clinic-btn-secondary clinic-btn-sm text-[#475569] hover:text-[#18223A]'
                   }`}
                 >
                   {tab.label}

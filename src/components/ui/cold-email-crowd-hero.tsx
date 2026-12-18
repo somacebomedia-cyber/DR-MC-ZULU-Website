@@ -87,10 +87,9 @@ const DEFAULT_DATA: Reach[] = [
   },
 ];
 
-const CSS = `@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400..600&display=swap');
-.rch{--base:#f5f9f4;--c1:#b5d98c;--c2:#8cc5a6;--c3:#c6e4f1;--c4:#eef5e2;--ac:46,125,91;--route2:#256b4c;--tint:#e6f1eb;--rline:#cfe4d8;--route:rgb(var(--ac));--panel:#fff;--ink:#37352f;--ink2:#504e49;--muted:#6b6a65}
+const CSS = `.rch{--base:#f5f9f4;--c1:#b5d98c;--c2:#8cc5a6;--c3:#c6e4f1;--c4:#eef5e2;--ac:46,125,91;--route2:#256b4c;--tint:#e6f1eb;--rline:#cfe4d8;--route:rgb(var(--ac));--panel:#fff;--ink:#37352f;--ink2:#504e49;--muted:#6b6a65}
 .rch,.rch *{box-sizing:border-box}
-.rch{position:relative;display:flex;flex-direction:column;width:100%;min-height:900px;overflow:hidden;background:var(--base);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.rch{position:relative;display:flex;flex-direction:column;width:100%;min-height:900px;overflow:hidden;background:var(--base);color:var(--ink);font-family:"Plus Jakarta Sans",ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .rch.rch-compact{min-height:min(860px, calc(100svh - 64px))}
 .rch a{color:inherit;text-decoration:none}
 .rch .bg{position:absolute;inset:0;overflow:hidden;background:var(--base)}
@@ -113,9 +112,9 @@ const CSS = `@import url('https://fonts.googleapis.com/css2?family=Inter:wght@40
 .rch .links a{opacity:.8;transition:opacity .2s}
 .rch .links a:hover{opacity:1}
 .rch .acts{display:flex;align-items:center;gap:6px}
-.rch .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:10px;border:1px solid rgba(55,53,47,.1);background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--ink);font-size:14.5px;font-weight:500;transition:background .2s,transform .35s cubic-bezier(.3,1.6,.5,1),box-shadow .3s}
-.rch .btn:hover{background:#fff}
-.rch .btn.ghost{border-color:transparent;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+.rch .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:14px;border:1px solid rgba(24,34,58,.1);background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--ink);font-size:14.5px;font-weight:500;box-shadow:0 8px 20px -14px rgba(24,34,58,.18);transition:background .2s,border-color .2s,transform .35s cubic-bezier(.3,1.6,.5,1),box-shadow .3s}
+.rch .btn:hover{background:#fff;border-color:rgba(var(--ac),.32);transform:translateY(-1px);box-shadow:0 12px 24px -14px rgba(var(--ac),.26)}
+.rch .btn.ghost{border-color:transparent;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
 .rch .btn.pri{border-color:transparent;background:var(--route);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 10px 24px -10px rgba(var(--ac),.75)}
 .rch .btn.pri:hover{background:var(--route2);transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 16px 30px -10px rgba(var(--ac),.8)}
 .rch .hero{position:relative;z-index:6;width:100%;padding:92px 20px 0;text-align:center}
@@ -132,7 +131,7 @@ const CSS = `@import url('https://fonts.googleapis.com/css2?family=Inter:wght@40
 @keyframes rch-mark{0%{transform:scaleX(0);opacity:1}28%{transform:scaleX(1);opacity:1}76%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
 .rch .lead{max-width:760px;margin:18px auto 0;font-size:clamp(15px,1.45vw,18px);line-height:1.6;color:var(--muted)}
 .rch .ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
-.rch .ctas .btn{height:48px;padding:0 22px;border-radius:12px;font-size:15.5px;font-weight:600}
+.rch .ctas .btn{height:48px;padding:0 22px;border-radius:14px;font-size:15.5px;font-weight:600}
 .rch .beacon{position:relative;z-index:5;width:60px;height:60px;margin:28px auto 0;flex-shrink:0}
 .rch .btile{width:100%;height:100%;border-radius:18px;background:var(--route);display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 0 6px rgba(255,255,255,.6),0 0 0 7px rgba(var(--ac),.16),0 18px 34px -12px rgba(var(--ac),.75)}
 .rch .btile img{width:27px;height:31px;display:block}

@@ -152,39 +152,39 @@ export function HeroSection({ onBookClick }: HeroSectionProps) {
         beaconContent={<ClinicEmblem size={42} showOuterRing />}
       />
 
-      {/* Full-Width Signature Teal Registration & Hours Strip */}
-      <div className="bg-[#0E8F98] text-white border-t border-[#18223A]/10">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-5">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-0 lg:divide-x lg:divide-white/25">
+      {/* Plush Floating Frosted Registration & Operating Hours Card */}
+      <div className="relative bg-[#F8FAFB] px-4 sm:px-6 lg:px-8 py-6">
+        <div className="max-w-[1200px] mx-auto clinic-card backdrop-blur-md px-6 sm:px-8 py-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-0 lg:divide-x lg:divide-[#18223A]/10">
             <div className="lg:pr-6">
-              <p className="font-mono tabular-nums text-base sm:text-lg font-semibold text-white">
+              <p className="font-mono tabular-nums text-base sm:text-lg font-semibold text-[#0E8F98]">
                 {CLINIC_INFO.mpNumber}
               </p>
-              <p className="mt-0.5 text-xs sm:text-sm text-white/85">
+              <p className="mt-0.5 text-xs sm:text-sm text-[#475569]">
                 {t.hero.stripHp}
               </p>
             </div>
             <div className="lg:px-6">
-              <p className="font-mono tabular-nums text-base sm:text-lg font-semibold text-white">
+              <p className="font-mono tabular-nums text-base sm:text-lg font-semibold text-[#0E8F98]">
                 {CLINIC_INFO.practiceNumberCode}
               </p>
-              <p className="mt-0.5 text-xs sm:text-sm text-white/85">
+              <p className="mt-0.5 text-xs sm:text-sm text-[#475569]">
                 {t.hero.stripPractice}
               </p>
             </div>
             <div className="lg:px-6">
-              <p className="font-mono tabular-nums text-base sm:text-lg font-semibold text-white">
+              <p className="font-mono tabular-nums text-base sm:text-lg font-semibold text-[#18223A]">
                 09:00 – 17:00
               </p>
-              <p className="mt-0.5 text-xs sm:text-sm text-white/85">
+              <p className="mt-0.5 text-xs sm:text-sm text-[#475569]">
                 {t.hero.stripWeekday}
               </p>
             </div>
             <div className="lg:pl-6">
-              <p className="font-mono tabular-nums text-base sm:text-lg font-semibold text-white">
+              <p className="font-mono tabular-nums text-base sm:text-lg font-semibold text-[#18223A]">
                 09:00 – 13:00
               </p>
-              <p className="mt-0.5 text-xs sm:text-sm text-white/85">
+              <p className="mt-0.5 text-xs sm:text-sm text-[#475569]">
                 {t.hero.stripWeekend}
               </p>
             </div>

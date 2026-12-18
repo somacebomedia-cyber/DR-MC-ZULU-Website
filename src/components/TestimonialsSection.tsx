@@ -106,16 +106,16 @@ export function TestimonialsSection() {
   return (
     <section
       id="testimonials"
-      className="py-20 lg:py-28 bg-white border-b border-[#18223A]/10"
+      className="py-20 lg:py-28 bg-white border-b border-[#18223A]/8"
     >
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-[#18223A]/10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-[#18223A]/8">
           <div className="max-w-2xl">
-            <p className="text-xs sm:text-sm font-medium text-[#475569]">
+            <p className="text-xs sm:text-sm font-medium text-[#0A737A]">
               {t.testimonials.kicker}
             </p>
-            <h2 className="mt-3 text-[clamp(2rem,3.5vw,3rem)] font-extrabold tracking-tight text-[#18223A] leading-tight">
+            <h2 className="mt-3 font-serif font-normal tracking-[-0.028em] text-[clamp(2.1rem,3.6vw,3.2rem)] text-[#18223A] leading-[1.1]">
               {t.testimonials.heading}
             </h2>
             <p className="mt-3 text-base text-[#475569] leading-relaxed">
@@ -128,7 +128,7 @@ export function TestimonialsSection() {
               href={CLINIC_INFO.googleReviewUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-[#18223A] hover:bg-[#0E8F98] rounded-sm transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E8F98]"
+              className="inline-flex items-center gap-2 px-5 h-11 text-sm font-semibold clinic-btn-primary whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E8F98]"
             >
               <span>{t.testimonials.reviewOnGoogle}</span>
               <ExternalLink className="w-4 h-4" aria-hidden="true" />
@@ -141,7 +141,7 @@ export function TestimonialsSection() {
                 setSubmittedNotice(false);
                 setFormError('');
               }}
-              className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-[#18223A] bg-[#F8FAFB] hover:bg-[#EFF4F6] border border-[#18223A]/15 rounded-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E8F98]"
+              className="inline-flex items-center gap-2 px-4 h-11 text-sm font-semibold clinic-btn-secondary whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E8F98]"
             >
               {showForm ? (
                 <>
@@ -162,7 +162,7 @@ export function TestimonialsSection() {
         {submittedNotice && (
           <div
             role="status"
-            className="mt-6 p-4 bg-[#E8F5F6] border border-[#0E8F98]/30 flex items-center gap-3 text-sm text-[#18223A]"
+            className="mt-6 p-4 rounded-2xl bg-[#E8F5F6] border border-[#0E8F98]/25 flex items-center gap-3 text-sm text-[#18223A]"
           >
             <CheckCircle2 className="w-5 h-5 text-[#0E8F98] shrink-0" aria-hidden="true" />
             <span>{t.testimonials.submittedNotice}</span>
@@ -178,9 +178,11 @@ export function TestimonialsSection() {
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.2 }}
               onSubmit={handleSubmitReview}
-              className="mt-8 p-6 sm:p-8 bg-[#F8FAFB] border border-[#18223A]/12"
+              className="mt-8 p-6 sm:p-8 bg-[#F4FAFB] border border-[#0E8F98]/15 rounded-3xl shadow-[0_18px_40px_-24px_rgba(14,143,152,0.18)]"
             >
-              <h3 className="text-lg font-bold text-[#18223A]">{t.testimonials.formTitle}</h3>
+              <h3 className="font-serif text-xl font-medium text-[#18223A]">
+                {t.testimonials.formTitle}
+              </h3>
               <p className="mt-1 text-sm text-[#475569]">{t.testimonials.formSubtitle}</p>
 
               <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -198,7 +200,7 @@ export function TestimonialsSection() {
                     value={patientName}
                     onChange={(e) => setPatientName(e.target.value)}
                     placeholder="e.g. Lindiwe Mthembu"
-                    className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#18223A]/20 focus:border-[#0E8F98] focus:outline-none focus:ring-2 focus:ring-[#0E8F98]/20 rounded-xs"
+                    className="w-full px-3.5 py-2.5 text-sm clinic-input bg-white"
                   />
                 </div>
 
@@ -215,7 +217,7 @@ export function TestimonialsSection() {
                     value={area}
                     onChange={(e) => setArea(e.target.value)}
                     placeholder="e.g. Umzimkhulu, Clydesdale, Ibisi"
-                    className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#18223A]/20 focus:border-[#0E8F98] focus:outline-none focus:ring-2 focus:ring-[#0E8F98]/20 rounded-xs"
+                    className="w-full px-3.5 py-2.5 text-sm clinic-input bg-white"
                   />
                 </div>
 
@@ -230,7 +232,7 @@ export function TestimonialsSection() {
                     id="review-service"
                     value={service}
                     onChange={(e) => setService(e.target.value)}
-                    className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#18223A]/20 focus:border-[#0E8F98] focus:outline-none focus:ring-2 focus:ring-[#0E8F98]/20 rounded-xs"
+                    className="w-full px-3.5 py-2.5 text-sm clinic-input bg-white"
                   >
                     {CLINIC_SERVICES.map((svc) => (
                       <option key={svc.id} value={svc.titleEn}>
@@ -255,7 +257,7 @@ export function TestimonialsSection() {
                   value={quote}
                   onChange={(e) => setQuote(e.target.value)}
                   placeholder={t.testimonials.experiencePlaceholder}
-                  className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#18223A]/20 focus:border-[#0E8F98] focus:outline-none focus:ring-2 focus:ring-[#0E8F98]/20 rounded-xs"
+                  className="w-full px-3.5 py-2.5 text-sm clinic-input bg-white"
                 />
               </div>
 
@@ -269,13 +271,13 @@ export function TestimonialsSection() {
                 <button
                   type="button"
                   onClick={() => setShowForm(false)}
-                  className="px-4 py-2 text-sm font-medium text-[#475569] hover:text-[#18223A] cursor-pointer"
+                  className="px-5 h-11 text-sm font-semibold clinic-btn-secondary cursor-pointer"
                 >
                   {t.testimonials.cancel}
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 text-sm font-semibold text-white bg-[#18223A] hover:bg-[#0E8F98] transition-colors rounded-sm cursor-pointer"
+                  className="px-5 h-11 text-sm font-semibold clinic-btn-primary cursor-pointer"
                 >
                   {t.testimonials.publish}
                 </button>
@@ -287,7 +289,7 @@ export function TestimonialsSection() {
         {/* Editorial Testimonial Spotlight + Selectable Patient Roster */}
         <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           {/* Active Spotlight Quote (8 cols) */}
-          <div className="lg:col-span-8 bg-[#F8FAFB] border border-[#18223A]/12 p-7 sm:p-11 flex flex-col justify-between min-h-[340px]">
+          <div className="lg:col-span-8 bg-gradient-to-br from-[#F2F9FA] via-[#F9FDFD] to-white border border-[#0E8F98]/14 rounded-3xl shadow-[0_20px_44px_-24px_rgba(14,143,152,0.22)] p-7 sm:p-11 flex flex-col justify-between min-h-[340px]">
             <AnimatePresence mode="wait">
               <motion.div
                 key={current.id}
@@ -314,7 +316,7 @@ export function TestimonialsSection() {
               </motion.div>
             </AnimatePresence>
 
-            <div className="mt-8 pt-6 border-t border-[#18223A]/10 flex flex-wrap items-center justify-between gap-4">
+            <div className="mt-8 pt-6 border-t border-[#18223A]/8 flex flex-wrap items-center justify-between gap-4">
               <div>
                 <p className="text-base font-bold text-[#18223A]">{current.patientName}</p>
                 <p className="text-xs sm:text-sm text-[#475569]">{current.roleAndArea}</p>
@@ -329,7 +331,7 @@ export function TestimonialsSection() {
                   type="button"
                   onClick={handlePrev}
                   aria-label="Previous testimonial"
-                  className="w-10 h-10 inline-flex items-center justify-center bg-white border border-[#18223A]/15 text-[#18223A] hover:border-[#0E8F98] hover:text-[#0E8F98] transition-colors rounded-xs cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E8F98]"
+                  className="w-10 h-10 inline-flex items-center justify-center clinic-btn-secondary clinic-btn-sm cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E8F98]"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
@@ -337,7 +339,7 @@ export function TestimonialsSection() {
                   type="button"
                   onClick={handleNext}
                   aria-label="Next testimonial"
-                  className="w-10 h-10 inline-flex items-center justify-center bg-white border border-[#18223A]/15 text-[#18223A] hover:border-[#0E8F98] hover:text-[#0E8F98] transition-colors rounded-xs cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E8F98]"
+                  className="w-10 h-10 inline-flex items-center justify-center clinic-btn-secondary clinic-btn-sm cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E8F98]"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
@@ -346,7 +348,7 @@ export function TestimonialsSection() {
           </div>
 
           {/* Patient Story Index (4 cols) */}
-          <div className="lg:col-span-4 border border-[#18223A]/12 divide-y divide-[#18223A]/10 bg-white flex flex-col justify-between">
+          <div className="lg:col-span-4 clinic-card p-3 flex flex-col justify-between gap-2">
             {testimonials.slice(0, 5).map((item, idx) => {
               const isSelected = idx === activeIndex;
               return (
@@ -355,17 +357,23 @@ export function TestimonialsSection() {
                   type="button"
                   onClick={() => setActiveIndex(idx)}
                   aria-pressed={isSelected}
-                  className={`w-full text-left px-5 py-4 transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0E8F98] ${
+                  className={`w-full text-left px-4 py-3.5 rounded-2xl transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E8F98] ${
                     isSelected
-                      ? 'bg-[#18223A] text-white'
-                      : 'bg-white text-[#18223A] hover:bg-[#F8FAFB]'
+                      ? 'bg-[#E8F5F6] text-[#18223A] ring-1 ring-[#0E8F98]/28 shadow-[0_8px_20px_-14px_rgba(14,143,152,0.5)]'
+                      : 'bg-transparent text-[#18223A] hover:bg-[#F4FAFB]'
                   }`}
                 >
                   <div className="flex items-baseline justify-between gap-2">
-                    <span className="text-sm font-bold truncate">{item.patientName}</span>
+                    <span
+                      className={`text-sm font-semibold truncate ${
+                        isSelected ? 'text-[#0A737A]' : 'text-[#18223A]'
+                      }`}
+                    >
+                      {item.patientName}
+                    </span>
                     <span
                       className={`font-mono text-[11px] tabular-nums shrink-0 ${
-                        isSelected ? 'text-[#7BDCE2]' : 'text-[#64748B]'
+                        isSelected ? 'text-[#0E8F98] font-semibold' : 'text-[#64748B]'
                       }`}
                     >
                       0{idx + 1}
@@ -373,7 +381,7 @@ export function TestimonialsSection() {
                   </div>
                   <p
                     className={`mt-1 text-xs truncate ${
-                      isSelected ? 'text-white/75' : 'text-[#475569]'
+                      isSelected ? 'text-[#2E5E63]' : 'text-[#475569]'
                     }`}
                   >
                     {item.service}
