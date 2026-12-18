@@ -150,6 +150,7 @@ export function HeroSection({ onBookClick }: HeroSectionProps) {
           href: CLINIC_INFO.phoneHref,
         }}
         beaconContent={<ClinicEmblem size={42} showOuterRing />}
+        replyIcon="whatsapp"
       />
 
       {/* Plush Floating Frosted Registration & Operating Hours Card */}

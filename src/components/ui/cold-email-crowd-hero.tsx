@@ -185,6 +185,7 @@ export interface ColdEmailCrowdHeroProps {
   primaryCta?: ColdEmailCrowdHeroCta;
   secondaryCta?: ColdEmailCrowdHeroCta;
   beaconContent?: ReactNode;
+  replyIcon?: "envelope" | "whatsapp";
   style?: CSSProperties;
 }
 
@@ -246,11 +247,14 @@ export function ColdEmailCrowdHero({
   primaryCta = { label: "Start free trial", href: "#start" },
   secondaryCta = { label: "Book a demo", href: "#demo" },
   beaconContent,
+  replyIcon = "envelope",
   style,
 }: ColdEmailCrowdHeroProps) {
   const ref = useRef<HTMLDivElement>(null);
   const dataRef = useRef<Reach[]>(data);
   dataRef.current = data;
+  const replyIconRef = useRef<"envelope" | "whatsapp">(replyIcon);
+  replyIconRef.current = replyIcon;
 
   useEffect(() => {
     const root = ref.current;
@@ -549,6 +553,55 @@ export function ColdEmailCrowdHero({
       g.restore();
     };
 
+    const whatsappIcon = (x: number, y: number, lean: number, sc: number) => {
+      g.save();
+      g.translate(x, y);
+      g.rotate(lean);
+      g.scale(sc, sc);
+      g.globalAlpha = 1;
+      g.setLineDash([]);
+
+      /* Official WhatsApp speech bubble (r=12.5 circle with bottom-left tail) */
+      g.beginPath();
+      g.arc(0, 0, 12.5, 2.688, 2.025, false);
+      g.lineTo(-12.4, 12.4);
+      g.closePath();
+
+      /* Crisp white outer border with soft clinic-teal ambient shadow */
+      g.shadowColor = al(0.45);
+      g.shadowBlur = 14;
+      g.strokeStyle = "#ffffff";
+      g.lineWidth = 4;
+      g.lineJoin = "round";
+      g.stroke();
+
+      /* Official WhatsApp green fill */
+      g.shadowBlur = 0;
+      g.fillStyle = "#25D366";
+      g.fill();
+
+      /* Crisp white telephone handset silhouette centered inside */
+      g.fillStyle = "#ffffff";
+      g.beginPath();
+      g.moveTo(-6.2, -4.1);
+      g.bezierCurveTo(-6.4, 0.8, -0.8, 6.4, 4.1, 6.2);
+      g.quadraticCurveTo(5.9, 5.9, 6.1, 4.0);
+      g.quadraticCurveTo(6.2, 3.3, 5.5, 2.9);
+      g.lineTo(3.4, 1.8);
+      g.quadraticCurveTo(2.7, 1.5, 2.2, 2.1);
+      g.lineTo(1.5, 2.9);
+      g.quadraticCurveTo(-1.45, 1.45, -2.9, -1.5);
+      g.lineTo(-2.1, -2.2);
+      g.quadraticCurveTo(-1.5, -2.7, -1.8, -3.4);
+      g.lineTo(-2.9, -5.5);
+      g.quadraticCurveTo(-3.3, -6.2, -4.0, -6.1);
+      g.quadraticCurveTo(-5.9, -5.9, -6.2, -4.1);
+      g.closePath();
+      g.fill();
+
+      g.restore();
+    };
+
     function drawReach(
       s: ReachSlot,
       a: number,
@@ -692,14 +745,20 @@ export function ColdEmailCrowdHero({
         const q = B(u);
         const q2 = B(Math.max(0, u - 0.02));
         const dx = q2[0] - q[0];
-        envelope(
-          q[0],
-          q[1],
-          Math.atan2(q2[1] - q[1], Math.abs(dx) || 1e-6) *
-            (dx >= 0 ? 1 : -1) *
-            0.55,
-          Math.min(1, (5.4 - a) / 0.14)
-        );
+        const dy = q2[1] - q[1];
+        if (replyIconRef.current === "whatsapp") {
+          const stepDist = Math.hypot(dx, dy) || 1;
+          const subtleLean = (dx / stepDist) * 0.2;
+          const scale = Math.min(1, (a - 4.55) / 0.12, (5.4 - a) / 0.14);
+          whatsappIcon(q[0], q[1], subtleLean, scale);
+        } else {
+          envelope(
+            q[0],
+            q[1],
+            Math.atan2(dy, Math.abs(dx) || 1e-6) * (dx >= 0 ? 1 : -1) * 0.55,
+            Math.min(1, (5.4 - a) / 0.14)
+          );
+        }
       }
     }
 

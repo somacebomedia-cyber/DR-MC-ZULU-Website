@@ -41,7 +41,7 @@ export function Navbar({ onBookClick }: NavbarProps) {
   };
 
   return (
-    <header className="shrink-0 relative z-50 bg-white/88 backdrop-blur-md border-b border-[#18223A]/8">
+    <header className="w-full shrink-0 relative z-50 bg-white/88 backdrop-blur-md border-b border-[#18223A]/8">
       {/* Hairline scroll progress accent matching the clinic teal ribbon */}
       <motion.div
         style={{ scaleX }}
@@ -49,15 +49,15 @@ export function Navbar({ onBookClick }: NavbarProps) {
         aria-hidden="true"
       />
 
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 h-14 md:h-16 flex items-center justify-between gap-4 md:gap-8">
+      <div className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 h-14 md:h-16 flex items-center justify-between gap-2 sm:gap-4 md:gap-8">
         {/* Zone 1: Single-line Brand Wordmark */}
         <a
           href="#top"
           onClick={handleAnchorClick('#top')}
-          className="flex items-center gap-2.5 sm:gap-3 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E8F98] focus-visible:ring-offset-2 rounded-lg min-w-0"
+          className="flex items-center gap-2 sm:gap-3 min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E8F98] focus-visible:ring-offset-2 rounded-lg"
         >
-          <ClinicEmblem size={32} />
-          <span className="text-sm sm:text-base lg:text-[17px] font-bold tracking-tight text-[#18223A] truncate max-w-[165px] sm:max-w-none">
+          <ClinicEmblem size={32} className="shrink-0" />
+          <span className="text-sm sm:text-base lg:text-[17px] font-bold tracking-tight text-[#18223A] truncate">
             {CLINIC_INFO.name}
           </span>
         </a>
@@ -80,7 +80,7 @@ export function Navbar({ onBookClick }: NavbarProps) {
         </nav>
 
         {/* Zone 3: Tactile EN/ZU Language Switch + Primary Action */}
-        <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           <button
             type="button"
             role="switch"
@@ -129,7 +129,7 @@ export function Navbar({ onBookClick }: NavbarProps) {
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-expanded={mobileMenuOpen}
             aria-label={mobileMenuOpen ? t.nav.closeMenu : t.nav.openMenu}
-            className="md:hidden inline-flex items-center justify-center w-10 h-10 clinic-btn-secondary clinic-btn-sm cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E8F98]"
+            className="md:hidden inline-flex items-center justify-center w-10 h-10 shrink-0 clinic-btn-secondary clinic-btn-sm cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E8F98]"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
