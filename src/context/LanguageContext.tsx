@@ -270,6 +270,7 @@ export const UI_COPY = {
       callUsOn: 'Call us on:',
       emailLabel: 'Email:',
       rights: 'All rights reserved.',
+      designedBy: 'Designed by',
       links: {
         services: 'Medical Services',
         gallery: 'Clinic Gallery',
@@ -546,6 +547,7 @@ export const UI_COPY = {
       callUsOn: 'Sishayele ku:',
       emailLabel: 'I-imeyili:',
       rights: 'Wonke amalungelo agodliwe.',
+      designedBy: 'Yakhiwe yi-',
       links: {
         services: 'Izinsizakalo Zezokwelapha',
         gallery: 'Izithombe Zomtholampilo',

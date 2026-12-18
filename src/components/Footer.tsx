@@ -1,4 +1,5 @@
 import type { MouseEvent } from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import { ClinicEmblem } from './ClinicEmblem';
 import { CLINIC_INFO } from '../data/clinicData';
 import { useLanguage } from '../context/LanguageContext';
@@ -159,6 +160,34 @@ export function Footer() {
           <p className="font-mono tabular-nums text-[#475569]">
             {CLINIC_INFO.mpNumber} · {CLINIC_INFO.practiceNumber}
           </p>
+        </div>
+
+        {/* Permanent Website Designer Attribution */}
+        <div className="mt-6 pt-5 border-t border-[#18223A]/10 flex justify-center">
+          <a
+            href="https://www.spaceheadai.co.za"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Designed by SpaceHead AI — visit www.spaceheadai.co.za"
+            className="group inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-2xl text-xs text-[#475569] hover:text-[#18223A] hover:bg-white/65 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E8F98] focus-visible:ring-offset-2"
+          >
+            <img
+              src="/assets/aistudio/SpaceHead_AI_NEW_LOGO__2__f5660a46.png"
+              alt="SpaceHead AI logo"
+              referrerPolicy="no-referrer"
+              className="h-11 w-auto object-contain shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5"
+            />
+            <span className="inline-flex items-center gap-1 whitespace-nowrap">
+              <span>{t.footer.designedBy}</span>
+              <span className="font-semibold text-[#18223A] group-hover:text-[#0E8F98] transition-colors">
+                SpaceHead AI
+              </span>
+              <ArrowUpRight
+                className="w-3.5 h-3.5 text-[#0E8F98] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              />
+            </span>
+          </a>
         </div>
       </div>
     </footer>
